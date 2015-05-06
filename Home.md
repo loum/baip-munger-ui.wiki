@@ -52,6 +52,20 @@ From the command line:
     setup.cfg
     setup.py
 
+## Running the Development Server
+The BAIP-Munger UI is built on [Flask web microframework](http://flask.pocoo.org/).  Flask provides it's own WSGI compliant web server that can be used during development.  Note that the Flask web server is not intended to be used in a production environment as a substitute for a proper web server such as Apache/Nginx.  Current, support for a production web server is not available in the BAIP Munger UI package.
+
+To star the Flask web server, run `./run.py` from within the `<proj_dir>`:
+
+    $ ./run.py
+    ...
+    2015-05-06 23:28:20,138 INFO::  * Running on http://0.0.0.0:5000/
+    2015-05-06 23:28:20,147 INFO::  * Restarting with reloader
+
+To abort the Flask web server use `Ctrl­-C`.
+
+By default, the Flask web server will listen on port 5000.  If this conflicts with another process on the same port you can adjust the port number by editing the `run.py` file and replacing `baip_munger_ui.app.run(host='0.0.0.0', debug=True)` with `baip_munger_ui.app.run(port=<port_integer>, host='0.0.0.0', debug=True)`
+
 ## Test Driven Development (TDD) Support
 Since the TDD workflow pattern requires frequent calls to the test harness, the command itself has been factored into the Makefile.  To invoke the unit test harness for the project simply run `make test` from within the <proj_dir>:
 
